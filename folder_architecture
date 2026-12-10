@@ -1,0 +1,81 @@
+Caterpillars_Count_Urbanization/
+│
+├── Caterpillars_Count_Urbanization.Rproj
+│
+├── README.md
+├── .gitignore
+│
+├── data/
+│   ├── fullDataset.csv
+│   │
+│   ├── devo_1km_toronto.tif
+│   ├── devo_1km_east.tif
+│   │
+│   ├── urbanization_USA_Canada_500m.csv
+│   │
+│   └── sites_1km.csv
+│
+├── images/
+│   ├── caterpillar.png
+│   ├── ant.png
+│   ├── beetle.png
+│   ├── spider.png
+│   ├── leafhopper.png
+│   ├── truebugs.png
+│   ├── grasshopper.png
+│   │
+│   ├── table S1.png
+│   ├── table S2.png
+│   ├── Table_S1.docx
+│   └── Table_S2.docx
+│
+├── scripts/
+│   ├── 01_prepare_data.R
+│   ├── 02_analyze_urbanization_1km.R
+│   ├── 03_analyze_urbanization_500m.R
+│   └── 04_visualize_results.R
+│
+├── results/
+│   │
+│   ├── models/
+│   │   ├── 1km/
+│   │   │   ├── urbanDevLat_1km.jags
+│   │   │   ├── arthropod_fits_all_1km.rds
+│   │   │   ├── caterpillarFit_1km.rds
+│   │   │   ├── spiderFit_1km.rds
+│   │   │   ├── beetleFit_1km.rds
+│   │   │   ├── truebugFit_1km.rds
+│   │   │   ├── hopperFit_1km.rds
+│   │   │   ├── antFit_1km.rds
+│   │   │   └── grasshopperFit_1km.rds
+│   │   │
+│   │   └── 500m/
+│   │       ├── urbanDevLat_500m.jags
+│   │       ├── arthropod_all_fits_500m.rds
+│   │       ├── caterpillarFit500.rds
+│   │       ├── spiderFit500.rds
+│   │       ├── beetleFit500.rds
+│   │       ├── truebugFit500.rds
+│   │       ├── hopperFit500.rds
+│   │       ├── antFit500.rds
+│   │       └── grasshopperFit500.rds
+│   │
+│   ├── diagnostics/
+│   │   ├── 1km/
+│   │   │   ├── all_traceplots_1km.pdf
+│   │   │   ├── convergence_1km.rds
+│   │   │   └── effective_sample_sizes_1km.rds
+│   │   │
+│   │   └── 500m/
+│   │       ├── all_fits_500m_traceplots.pdf
+│   │       ├── convergence_500m.rds
+│   │       └── effective_sample_sizes_500m.rds
+│   │
+│   └── figures/
+│       ├── AME_1km.png
+│       ├── AME_500m.png
+│       └── resolution_comparison.png
+│
+└── manuscript/
+    ├── manuscript.docx
+    └── supplementary_material.docx
