@@ -20,7 +20,7 @@ The main analysis fits separate models for seven arthropod groups using urbaniza
 
 ## Repository layout
 
-The scripts use a mix of `here()` paths and ordinary relative paths. Run them from the repository root and arrange the files approximately as shown below.
+The scripts use a mix of `here()` paths and ordinary relative paths. 
 
 ```text
 .
@@ -45,12 +45,13 @@ The scripts use a mix of `here()` paths and ordinary relative paths. Run them fr
 │   ├── diagnostics/
 │   ├── figures/
 │   └── models/
-├── 01_simulateTPC_Figure1a_c.R
-├── 02_analyze_urbanization_500m.R
-├── 03_prepare_data.R
-├── 04_extract_urbanization_plot_500m.R
-├── 05_analyze_urbanization_1km.R
-└── 06_visualize_results_and_tables.R
+├── script/
+    ├── 01_simulateTPC_Figure1a_c.R
+    ├── 02_analyze_urbanization_500m.R
+    ├── 03_prepare_data.R
+    ├── 04_extract_urbanization_plot_500m.R
+    ├── 05_analyze_urbanization_1km.R
+    └── 06_visualize_results_and_tables.R
 ```
 
 
