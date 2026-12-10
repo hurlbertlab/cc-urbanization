@@ -1,6 +1,6 @@
 
 rm(list = ls())
-
+set.seed(999)
 library(rnaturalearth)
 library(terra)
 library(sf)

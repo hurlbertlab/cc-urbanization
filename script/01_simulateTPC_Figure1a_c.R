@@ -1,6 +1,6 @@
 
 rm(list = ls())
-
+set.seed(999)
 # This code is useful for the Figure 1 a-c; conceptual representation of TPCs.
 library(tidyverse)
 temp <- seq(0, 60, length.out = 300)

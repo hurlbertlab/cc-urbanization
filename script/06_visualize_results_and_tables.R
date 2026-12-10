@@ -5,7 +5,7 @@
 
 # Packages ----
 rm(list = ls())
-
+set.seed(999)
 library(tidyverse)
 library(tidybayes)
 library(viridis)

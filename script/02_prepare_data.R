@@ -4,7 +4,7 @@
 # -----------------------------
 
 rm(list = ls())
-
+set.seed(999)
 library(tidyverse)
 library(terra)
 library(here)

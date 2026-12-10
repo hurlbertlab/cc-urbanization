@@ -6,7 +6,7 @@
 
 # Packages ----
 rm(list = ls())
-
+set.seed(999)
 library(tidyverse)
 library(rjags)
 library(coda)
