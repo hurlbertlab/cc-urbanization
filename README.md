@@ -230,7 +230,11 @@ images/mapUrban.jpeg
 
 ## Script descriptions
 
-### `03_prepare_data.R`
+### `01_simulateTPC_Figure1a_c.R`
+
+Prepares simulated Thermal performance curves to create conceptual diagrams of arthropod responses to urban warming.
+
+### `02_prepare_data.R`
 
 Prepares survey-level arthropod occurrence data from `fullDataset.csv`.
 
@@ -246,11 +250,15 @@ The script:
 
 The occurrence data are summarized by `Name`, `ID`, and `ObservationMethod`. An arthropod group is coded as present if at least one matching `Group` record occurs within that grouping.
 
-### `02_analyze_urbanization_500m.R`
+### `03_analyze_urbanization_500m.R`
 
 Builds the 500 m analysis dataset, fits one Bayesian logistic-regression model for each arthropod response, and calculates model diagnostics.
 
 It saves a combined list of all model fits, individual model-fit files, JAGS model code, convergence diagnostics, effective sample sizes, and traceplots.
+
+### `04_extract_urbanization_plot_500m.R`
+
+Creates a spatial map of site-level `urban_percent` values within a bounding box spanning longitude `-100` to `-65` and latitude `25` to `50`. The script uses Natural Earth country, state, and province boundaries.
 
 ### `05_analyze_urbanization_1km.R`
 
@@ -260,9 +268,7 @@ Builds the 1 km analysis dataset, fits the same seven model structures using 1 k
 
 Loads 500 m model fits and calculates posterior summaries, predicted occurrence probabilities, conditional slopes, average marginal effects, and average percentage changes. It generates figures and tables, compares 500 m and 1 km model estimates, and includes a supplementary plant-origin analysis.
 
-### `04_extract_urbanization_plot_500m.R`
 
-Creates a spatial map of site-level `urban_percent` values within a bounding box spanning longitude `-100` to `-65` and latitude `25` to `50`. The script uses Natural Earth country, state, and province boundaries.
 
 ## Data preparation filters
 
