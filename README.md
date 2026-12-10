@@ -45,6 +45,7 @@ The scripts use a mix of `here()` paths and ordinary relative paths. Run them fr
 │   ├── diagnostics/
 │   ├── figures/
 │   └── models/
+├── 01_simulateTPC_Figure1a_c.R
 ├── 02_analyze_urbanization_500m.R
 ├── 03_prepare_data.R
 ├── 04_extract_urbanization_plot_500m.R
@@ -58,7 +59,7 @@ The scripts use a mix of `here()` paths and ordinary relative paths. Run them fr
 
 The order for the main analysis is:
 
-1. (Optional) Hypothetical TPCs for Figure 1. `01_simulateTPC_Figure1a_c`
+1. (Optional) Hypothetical TPCs for Figure 1. `01_simulateTPC_Figure1a_c.R`
 2. Prepare survey-level occurrence data with `02_prepare_data.R`.
 3. Fit the 500 m urban-scale models with `03_analyze_urbanization_500m.R`.
 4. (Optionally) generate the 500 m site map with `04_extract_urbanization_plot_500m.R`.
