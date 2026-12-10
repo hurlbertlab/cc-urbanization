@@ -1,8 +1,8 @@
-# Latitudinal pattern in arthropod response to Urbanization
+# Latitudinal variation in arthropod response to Urbanization
 
 This repository contains R scripts for preparing arthropod survey data, fitting Bayesian models of arthropod occurrence in relation to urban development and latitude, and producing figures, tables, diagnostics, and a map. All arthropod data are from the Caterpillars Count! citizen science program (https://caterpillarscount.unc.edu/)
 
-The main analysis fits separate models for seven arthropod groups using urbanization data at two spatial resolutions: **500 m** and **1 km**. The models include developed cover, latitude, their interaction, and observation method. The visualization script also includes a supplementary analysis of native and alien plant status.
+The main analysis fits separate models for seven arthropod groups using urbanization data at two spatial resolutions: **500 m** and **1 km**. The models include developed cover, latitude, their interaction, and observation method. The visualisation script also includes a supplementary analysis of native and alien plant status, following alien criteria detailed in Whitener & Hurlbert (Ecosphere, 2026).
 
 
 
@@ -20,7 +20,7 @@ The main analysis fits separate models for seven arthropod groups using urbaniza
 
 ## Repository layout
 
-The scripts use a mix of `here()` paths and ordinary relative paths. Run them from the repository root and arrange the files approximately as shown below.
+The scripts use a mix of `here()` paths and ordinary relative paths. 
 
 ```text
 .
@@ -45,11 +45,13 @@ The scripts use a mix of `here()` paths and ordinary relative paths. Run them fr
 │   ├── diagnostics/
 │   ├── figures/
 │   └── models/
-├── 02_analyze_urbanization_500m.R
-├── 03_prepare_data.R
-├── 04_extract_urbanization_plot_500m.R
-├── 05_analyze_urbanization_1km.R
-└── 06_visualize_results_and_tables.R
+├── script/
+    ├── 01_simulateTPC_Figure1a_c.R
+    ├── 02_analyze_urbanization_500m.R
+    ├── 03_prepare_data.R
+    ├── 04_extract_urbanization_plot_500m.R
+    ├── 05_analyze_urbanization_1km.R
+    └── 06_visualize_results_and_tables.R
 ```
 
 
@@ -58,7 +60,7 @@ The scripts use a mix of `here()` paths and ordinary relative paths. Run them fr
 
 The order for the main analysis is:
 
-1. (Optional) Hypothetical TPCs for Figure 1. `01_simulateTPC_Figure1a_c`
+1. (Optional) Hypothetical TPCs for Figure 1. `01_simulateTPC_Figure1a_c.R`
 2. Prepare survey-level occurrence data with `02_prepare_data.R`.
 3. Fit the 500 m urban-scale models with `03_analyze_urbanization_500m.R`.
 4. (Optionally) generate the 500 m site map with `04_extract_urbanization_plot_500m.R`.
@@ -211,10 +213,8 @@ For the complete script to run, it needs:
 - All seven image assets listed above.
 - The saved 500 m model fits.
 - The saved 1 km model fits.
-- The three additional plant files for the final plant-origin section.
-- A corrected path in the plant-origin section.
+- The three additional plant files for the final plant-origin section. This is a supplementary analysis.
 
-The resolution-comparison section requires the 1 km model files. If you only want the 500 m figures and tables, the script may need to be edited to skip sections that load 1 km model files or plant-origin inputs.
 
 ### 5. Create the 500 m urbanization map 
 
@@ -274,12 +274,12 @@ Loads 500 m model fits and calculates posterior summaries, predicted occurrence 
 
 `03_prepare_data.R` uses the following filters and thresholds:
 
-- **Julian day:** `152:213`, inclusive. The script describes this as the June–July sampling window.
+- **Julian day:** `152:213`, inclusive. 
 - **Longitude:** greater than `-100`.
 - **Wet leaves:** `WetLeaves == 0`.
 - **Minimum surveys:** at least **50 distinct `ID` values** for each `Name` and `ObservationMethod` combination.
 
-The qualifying-site table is created before these sites are excluded from the response summary. Consequently, qualifying records for those sites may remain after the join with missing response values. The model scripts use `drop_na()` after joining urbanization data, which removes rows containing missing values from their model datasets.
+
 
 ## Model specification
 
@@ -310,7 +310,7 @@ The method indicator is coded as:
 
 ```text
 1 = ObservationMethod is "Visual"
-0 = any other method
+0 = "Beatsheet"
 ```
 
 The model uses the following priors:
@@ -344,9 +344,7 @@ It evaluates these slopes at standardized latitude values of `-1`, `0`, and `+1`
 ### MCMC settings
 
 
-The scripts calculate Gelman–Rubin convergence diagnostics and effective sample sizes, and save traceplots. Inspect these diagnostics before interpreting posterior estimates.
-
-The scripts do not set a random seed. MCMC results may vary between runs.
+The scripts calculate Gelman–Rubin convergence diagnostics and effective sample sizes, and save traceplots. 
 
 ## Outputs
 
@@ -412,5 +410,6 @@ images/Table_S2.docx
 images/Table_S3.docx
 ```
 
-
+## Data provenance, citation, and license
+Information will be provided when the paper is published.
 
