@@ -1,6 +1,6 @@
 # Urbanization and Arthropod Occurrence
 
-This repository contains R scripts for preparing arthropod survey data, fitting Bayesian models of arthropod occurrence in relation to urban development and latitude, and producing figures, tables, diagnostics, and a map.
+This repository contains R scripts for preparing arthropod survey data, fitting Bayesian models of arthropod occurrence in relation to urban development and latitude, and producing figures, tables, diagnostics, and a map. All arthropod data are from the Caterpillars Count! citizen science program.
 
 The main analysis fits separate models for seven arthropod groups using urbanization data at two spatial resolutions: **500 m** and **1 km**. The models include developed cover, latitude, their interaction, and observation method. The visualization script also includes a supplementary analysis of native and alien plant status.
 
@@ -274,14 +274,6 @@ Creates a spatial map of site-level `urban_percent` values within a bounding box
 - **Wet leaves:** `WetLeaves == 0`.
 - **Minimum surveys:** at least **50 distinct `ID` values** for each `Name` and `ObservationMethod` combination.
 
-The response-construction step excludes Coweeta sites (because not all arthropod groups are surveyed there):
-
-```text
-Coweeta - BS
-Coweeta - BB
-Coweeta - RK
-```
-
 The qualifying-site table is created before these sites are excluded from the response summary. Consequently, qualifying records for those sites may remain after the join with missing response values. The model scripts use `drop_na()` after joining urbanization data, which removes rows containing missing values from their model datasets.
 
 ## Model specification
@@ -404,7 +396,7 @@ The map script writes `images/mapUrban.jpeg`.
 
 ### Tables
 
-The visualization script writes PNG and DOCX tables to `images/`, including:
+The visualization script writes (Supplementary) PNG and DOCX tables to `images/`, including:
 
 ```text
 images/table S1.png
@@ -415,14 +407,5 @@ images/Table_S2.docx
 images/Table_S3.docx
 ```
 
-The script writes to `table S2.png` more than once. The later write may replace the earlier table at that filename.
-
-## How to interpret the main figures
-
-The combined predicted-occurrence plot uses:
-
-- Developed cover along the x-axis.
-- Predicted proportion of surveys with the arthropod group along the y-axis.
-- Three latitude settings: standardized latitude `-1`, `0`, and `+1`.
 
 
