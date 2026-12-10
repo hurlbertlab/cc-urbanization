@@ -16,7 +16,6 @@ The main analysis fits separate models for seven arthropod groups using urbaniza
 - [Script descriptions](#script-descriptions)
 - [Model specification](#model-specification)
 - [Outputs](#outputs)
-- [Known issues and checks](#known-issues-and-checks)
 - [Data provenance, citation, and license](#data-provenance-citation-and-license)
 
 ## Repository layout
@@ -244,7 +243,7 @@ The script:
 4. Keeps site/method combinations with at least 50 surveys.
 5. Creates binary presence/absence indicators for seven arthropod groups.
 6. Joins the 500 m urbanization data to create a secondary analysis object.
-7. Writes `goodData.csv` and `dataset_1km.rds`.
+7. Writes `goodData.csv`
 
 The occurrence data are summarized by `Name`, `ID`, and `ObservationMethod`. An arthropod group is coded as present if at least one matching `Group` record occurs within that grouping.
 
@@ -347,10 +346,6 @@ It evaluates these slopes at standardized latitude values of `-1`, `0`, and `+1`
 
 ### MCMC settings
 
-| Urbanization resolution | Chains | Burn-in iterations per chain | Saved iterations per chain |
-|---|---:|---:|---:|
-| 500 m | 3 | 1,000 | 2,000 |
-| 1 km | 4 | 2,000 | 5,000 |
 
 The scripts calculate Gelman–Rubin convergence diagnostics and effective sample sizes, and save traceplots. Inspect these diagnostics before interpreting posterior estimates.
 
@@ -429,6 +424,5 @@ The combined predicted-occurrence plot uses:
 - Developed cover along the x-axis.
 - Predicted proportion of surveys with the arthropod group along the y-axis.
 - Three latitude settings: standardized latitude `-1`, `0`, and `+1`.
-- A fixed observation-method value of `0` in the prediction grid.
 
-The model script codes `method = 1` for `"Visual"`, so `method = 0
+
