@@ -212,10 +212,8 @@ For the complete script to run, it needs:
 - All seven image assets listed above.
 - The saved 500 m model fits.
 - The saved 1 km model fits.
-- The three additional plant files for the final plant-origin section.
-- A corrected path in the plant-origin section.
+- The three additional plant files for the final plant-origin section. This is a supplementary analysis.
 
-The resolution-comparison section requires the 1 km model files. If you only want the 500 m figures and tables, the script may need to be edited to skip sections that load 1 km model files or plant-origin inputs.
 
 ### 5. Create the 500 m urbanization map 
 
@@ -280,7 +278,7 @@ Loads 500 m model fits and calculates posterior summaries, predicted occurrence 
 - **Wet leaves:** `WetLeaves == 0`.
 - **Minimum surveys:** at least **50 distinct `ID` values** for each `Name` and `ObservationMethod` combination.
 
-The qualifying-site table is created before these sites are excluded from the response summary. Consequently, qualifying records for those sites may remain after the join with missing response values. The model scripts use `drop_na()` after joining urbanization data, which removes rows containing missing values from their model datasets.
+
 
 ## Model specification
 
@@ -345,9 +343,7 @@ It evaluates these slopes at standardized latitude values of `-1`, `0`, and `+1`
 ### MCMC settings
 
 
-The scripts calculate Gelman–Rubin convergence diagnostics and effective sample sizes, and save traceplots. Inspect these diagnostics before interpreting posterior estimates.
-
-The scripts do not set a random seed. MCMC results may vary between runs.
+The scripts calculate Gelman–Rubin convergence diagnostics and effective sample sizes, and save traceplots. 
 
 ## Outputs
 
