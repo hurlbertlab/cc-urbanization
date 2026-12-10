@@ -273,7 +273,7 @@ Loads 500 m model fits and calculates posterior summaries, predicted occurrence 
 
 `03_prepare_data.R` uses the following filters and thresholds:
 
-- **Julian day:** `152:213`, inclusive. The script describes this as the June–July sampling window.
+- **Julian day:** `152:213`, inclusive. 
 - **Longitude:** greater than `-100`.
 - **Wet leaves:** `WetLeaves == 0`.
 - **Minimum surveys:** at least **50 distinct `ID` values** for each `Name` and `ObservationMethod` combination.
@@ -309,7 +309,7 @@ The method indicator is coded as:
 
 ```text
 1 = ObservationMethod is "Visual"
-0 = any other method
+0 = "Beatsheet"
 ```
 
 The model uses the following priors:
