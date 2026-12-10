@@ -1,6 +1,6 @@
-# Urbanization and Arthropod Occurrence
+# Latitudinal pattern in arthropod response to Urbanization
 
-This repository contains R scripts for preparing arthropod survey data, fitting Bayesian models of arthropod occurrence in relation to urban development and latitude, and producing figures, tables, diagnostics, and a map. All arthropod data are from the Caterpillars Count! citizen science program.
+This repository contains R scripts for preparing arthropod survey data, fitting Bayesian models of arthropod occurrence in relation to urban development and latitude, and producing figures, tables, diagnostics, and a map. All arthropod data are from the Caterpillars Count! citizen science program (https://caterpillarscount.unc.edu/)
 
 The main analysis fits separate models for seven arthropod groups using urbanization data at two spatial resolutions: **500 m** and **1 km**. The models include developed cover, latitude, their interaction, and observation method. The visualization script also includes a supplementary analysis of native and alien plant status.
 
