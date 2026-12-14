@@ -43,7 +43,7 @@ julianWindow  <- 152:213
 
 
 # Load the rjags model fits saved as RDS files ----
-
+all_fits_500m  <- readRDS(here("results", "models", "500m", "arthropod_all_fits_500m.rds"))
 caterpillarFit <- readRDS(here("results", "models", "500m", "caterpillarFit500.rds"))
 spiderFit      <- readRDS(here("results", "models", "500m", "spiderFit500.rds"))
 beetleFit      <- readRDS(here("results", "models", "500m", "beetleFit500.rds"))
@@ -101,6 +101,8 @@ diagnostics_table <- bind_rows(
   )
 
 diagnostics_table
+
+
 
 
 # Arthropod silhouette images ----
@@ -2164,6 +2166,22 @@ print(doc_tableS2, target = here("images", "Table_S2.docx"))
 
 
 
+# Calculate posterior probability that beta_int > 0
+interaction_probabilities <- purrr::imap_dfr(
+  all_fits_500m,
+  function(fit, group) {
+    
+    draws <- as.matrix(fit)
+    
+    tibble(
+      Group = group,
+      Posterior_prob_positive = mean(draws[, "beta_int"] > 0),
+      Posterior_prob_negative = mean(draws[, "beta_int"] < 0)
+    )
+  }
+)
+
+interaction_probabilities
 
 
 # Average marginal effects
@@ -2207,32 +2225,65 @@ AME %>%
   gtsave(here("images", "table S1.png"))
 
 
-ftS1 = AME %>% 
+interaction_probabilities <- purrr::imap_dfr(
+  all_fits_500m,
+  function(fit, group) {
+    
+    draws <- as.matrix(fit)
+    
+    tibble(
+      Arthropod = recode(
+        group,
+        caterpillar = "caterpillars",
+        beetle = "beetles",
+        spider = "spiders",
+        truebug = "true bugs",
+        hopper = "hoppers",
+        ant = "ants",
+        grasshopper = "orthopterans"
+      ),
+      Posterior_prob_positive = mean(draws[, "beta_int"] > 0),
+    )
+  }
+)
+
+combined_results <- AME %>%
+  left_join(
+    interaction_probabilities,
+    by = "Arthropod"
+  )%>%
   rename(
+    `AME (Mean)` = mean_AME,
     `2.5% CI` = CI_lower,
     `97.5% CI` = CI_upper,
-    Mean = mean_AME
-  ) %>% 
+    `P(Interaction > 0)` = Posterior_prob_positive,
+  ) %>%
   mutate(
     across(
       where(is.numeric),
       ~ round(.x, 3)
     )
-  ) %>% 
-  flextable() %>% 
-  merge_v(j = "Arthropod") %>% 
-  valign(j = "Arthropod", valign = "center") %>% 
+  )
+
+
+
+ftS1 <- combined_results %>%
+  flextable() %>%
+  merge_v(j = "Arthropod") %>%
+  valign(j = "Arthropod", valign = "center") %>%
   autofit()
 
-doc_tableS1 = read_docx() %>%
+doc_tableS1 <- read_docx() %>%
   body_add_par(
-    "Table S3. Average marginal effects of urban development (%)",
+    "Table S3. Average marginal effects of urban development and posterior probabilities of positive and negative urbanization × latitude interactions.",
     style = "heading 1"
   ) %>%
   body_add_flextable(ftS1)
 
-print(doc_tableS1, target = here("images", "Table_S1.docx"))
-
+print(
+  doc_tableS1,
+  target = here("images", "Table_S1.docx")
+)
 
 
 

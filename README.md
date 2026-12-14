@@ -70,7 +70,7 @@ The order for the main analysis is:
 
 Each script is designed to run independently, provided you source the required datasets.
 
-The visualisation script reads model fits from **both** spatial resolutions. To replicate, run both model scripts before running the full visualisation script. Or you can use our already prepared RDS file of the models. It generally takes many hours to run the Bayesian models.
+The visualisation script reads model fits from **both** spatial resolutions. To replicate, run both model scripts before running the full visualisation script. Or you can use our already prepared RDS file of the generative models. It generally takes many hours to run the Bayesian models!!!
 
 ## Requirements
 
